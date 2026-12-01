@@ -1,8 +1,10 @@
 # Prepared-grid input contract
 The CLI reads normalized hourly grids. The `joint`, `debug10`, and `mono` profiles use the same format with different supplied directories. Preprocessing statistics and clinical current-state labels are prepared upstream.
 ## Schema directory
+The [TTE-JEPA feature inventory in MetaICU](https://github.com/riic-lab/MetaICU/blob/a5efadc3c911e99e36377582b62cbc2c912b78b7/src/metaicu/common/grid/data/tte_jepa_features.csv) defines the final concept list. MetaICU's `icarefm_table_s3_features.csv` preserves the original ICareFM reference inventory; use the TTE-JEPA inventory when reproducing these inputs.
 - `feature_schema.json`: ordered mapping of feature definitions, including `physical_columns`, `reconstruction_type`, and continuous `presence_mask_column` where applicable.
 - `tte_targets.json`: ordered `targets` list of dynamic column names.
+MetaICU publishes the matching [feature schema](https://github.com/riic-lab/MetaICU/blob/a5efadc3c911e99e36377582b62cbc2c912b78b7/src/metaicu/common/grid/data/feature_schema.json), [categorical encoding](https://github.com/riic-lab/MetaICU/blob/a5efadc3c911e99e36377582b62cbc2c912b78b7/src/metaicu/common/grid/data/categorical_encoding.csv) and [TTE target list](https://github.com/riic-lab/MetaICU/blob/a5efadc3c911e99e36377582b62cbc2c912b78b7/src/metaicu/common/grid/data/tte_targets.json). Use the sidecars written by the same build as the supplied grid cache; the cache hashes below identify their exact versions. The loader derives column roles from those sidecars, including the separate `adm_origin` and `adm_urgency` features.
 ## Cache directory
 Each split contains three files:
 ```text

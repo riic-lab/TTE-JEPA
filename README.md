@@ -11,7 +11,7 @@ pip install -r requirements.txt
 ```
 EHRMamba also needs CUDA-compatible `mamba-ssm` kernels exposing `Mamba3`; see [requirements-mamba.txt](requirements-mamba.txt). The other models do not require Mamba.
 ## Prepare the data
-Prepare normalized hourly grids with [MetaICU](https://github.com/riic-lab/MetaICU), using separate training, validation and test folds. The CLI takes a schema directory and a grid-cache directory; their required files and array layouts are described in [DATA_FORMAT.md](DATA_FORMAT.md). Dataset files and pretrained weights are not included.
+Prepare normalized hourly grids with [MetaICU](https://github.com/riic-lab/MetaICU), using separate training, validation and test folds. Use its [TTE-JEPA feature inventory](https://github.com/riic-lab/MetaICU/blob/a5efadc3c911e99e36377582b62cbc2c912b78b7/src/metaicu/common/grid/data/tte_jepa_features.csv) for the final concept list and column mappings. The CLI takes a schema directory and a grid-cache directory; their required files and array layouts are described in [DATA_FORMAT.md](DATA_FORMAT.md). Dataset files and pretrained weights are not included.
 The implementation includes the original seven clinical endpoints. Dataset profiles are `joint`, `mono` and `debug10`; `debug10` expects a separately prepared small dataset.
 ## Training and evaluation
 Run pretraining, downstream fitting and test evaluation on one GPU:
